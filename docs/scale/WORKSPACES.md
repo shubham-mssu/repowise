@@ -80,6 +80,7 @@ Run these from anywhere inside the workspace. Flags and examples for each are in
 | `repowise workspace add <path>` | Add and index a repo, documentation built from code (`--alias`, `--docs` for model-written, `--no-docs`, `--no-index`) |
 | `repowise workspace remove <alias>` | Remove a repo from the workspace (files are not deleted) |
 | `repowise workspace scan` | Find repos not yet added |
+| `repowise workspace update` | Update all repos in the workspace and refresh cross-repo analysis (same as `repowise update --workspace`) |
 | `repowise workspace set-default <alias>` | Change the default repo for MCP queries |
 | `repowise workspace diagnostics` | Explain the contract link count ([Extraction Diagnostics](#extraction-diagnostics)) |
 | `repowise workspace check` | Architecture lint, exits non-zero on findings ([Architecture Conformance](#architecture-conformance)) |
@@ -421,7 +422,7 @@ Even with no rules, conformance reports **circular dependencies** among services
 
 ### Using it
 
-- **CLI**: `repowise workspace check` prints violations and cycles and exits non-zero when any are found, so it can gate CI. It reads the saved system graph, so rule edits apply without a re-index.
+- **CLI**: `repowise workspace check` prints violations and cycles and exits non-zero when any are found. It also fails on breaking contract changes by default (for example, a removed endpoint another repo still calls); use `--no-breaking` to disable that check. It reads the saved system graph, so rule edits apply without a re-index.
 
   ```bash
   repowise workspace check                # human-readable report; exit 1 on findings
